@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+*.log
+*.bin
+*.trk
+*.stl
+*.step
+*.stp
+*.dxf
+*.sldprt
+*.sldasm
+*.3mf
+local/

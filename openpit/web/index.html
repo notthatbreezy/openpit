@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenPit · A-10C II</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/mark.svg" width="33" alt="">OpenPit</div>
+  <span class="type">A-10C II</span>
+  <nav aria-label="Instruments">
+    <a href="/" data-view="panel">Panel</a>
+    <a href="/?view=hsi" data-view="hsi">HSI</a>
+    <a href="/?view=cdu" data-view="cdu">CDU</a>
+  </nav>
+  <button id="full" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+    <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>
+  </button>
+</header>
+<main>
+  <div class="strip"><h1>Flight instruments</h1><span id="status" role="status">Connecting</span></div>
+  <div class="pair">
+    <section id="hsi" aria-label="Horizontal situation indicator">
+      <div class="plate"><i></i><i></i><i></i><i></i>
+        <svg id="dial" viewBox="-210 -210 420 420" role="img" aria-label="Compass and course deviation">
+          <defs>
+            <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#535c63"/><stop offset=".38" stop-color="#22272b"/><stop offset="1" stop-color="#101214"/></linearGradient>
+            <radialGradient id="glass"><stop stop-color="#202527"/><stop offset="1" stop-color="#0c0f11"/></radialGradient>
+          </defs>
+          <circle r="205" fill="url(#rim)" stroke="#08090b" stroke-width="4"/>
+          <circle r="190" fill="url(#glass)" stroke="#08090b" stroke-width="9"/>
+          <g id="compass"></g>
+          <g id="bug"><path fill="#ffb447" d="M-15-181H-5L0-172L5-181H15V-167H5L0-160L-5-167H-15Z"/></g>
+          <g id="bearing" stroke="#70d8ec" fill="none" stroke-width="3"><path d="M0-155V-75M0 75V150M-8-135L0-155L8-135M-7 140H7"/></g>
+          <g id="course" stroke="#faf7e9" stroke-width="4">
+            <path d="M0-119V-69M0 69V119"/><path d="M-10-100L0-124L10-100Z" fill="#faf7e9" stroke="none"/>
+            <g fill="none" stroke-width="2"><circle cx="-54" r="4"/><circle cx="-27" r="4"/><circle cx="27" r="4"/><circle cx="54" r="4"/></g>
+            <path id="bar" d="M0-62V62" stroke-width="5"/>
+          </g>
+          <path fill="#ffbf58" stroke="#121416" stroke-width="1.5" d="M0-35L5-26V-7L31 1V6L5 3L4 21L14 26V30L0 28L-14 30V26L-4 21L-5 3L-31 6V1L-5-7L-5-26Z"/>
+          <path d="M-8-196L0-181L8-196Z" fill="#fff9d8"/>
+          <g id="fixed"></g>
+        </svg>
+        <div id="flag" hidden></div>
+      </div>
+      <div class="readouts">
+        <div>HDG <b id="hdg">—</b></div><div>CRS <b id="crs">—</b></div><div>BUG <b id="sel">—</b></div>
+      </div>
+    </section>
+    <section id="cdu" aria-label="Control display unit">
+      <div class="plate"><i></i><i></i><i></i><i></i>
+        <div class="screen"><pre id="lcd" aria-label="CDU text"></pre></div>
+      </div>
+      <div class="readouts"><div>CDU <b>24 × 10</b></div><div id="pageName">Display repeater</div></div>
+    </section>
+  </div>
+  <div id="demo" hidden>
+    <button id="pause">Pause</button>
+    <label>Heading <input id="heading" type="range" min="0" max="359" value="320"></label>
+    <label>Course <input id="crsInput" type="range" min="0" max="359" value="342"></label>
+    <label>Bug <input id="bugInput" type="range" min="0" max="359" value="15"></label>
+  </div>
+  <div id="cal" hidden>
+    <label>Size <input id="scale" type="range" min="10" max="120" value="85"></label>
+    <button id="reset">Center</button>
+    <button id="mask">Hide controls</button>
+    <small>Drag to position · H toggles controls</small>
+  </div>
+  <footer><span id="hint">Waiting for the local server</span><span>OPENPIT / 0.1</span></footer>
+</main>
+</body>
+</html>

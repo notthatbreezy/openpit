@@ -1,0 +1,1 @@
+"""OpenPit local cockpit instruments."""
