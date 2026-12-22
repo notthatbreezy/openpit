@@ -1,5 +1,7 @@
 # First A-10C II bench check
 
+Use this for [M1-A](https://github.com/notthatbreezy/openpit/issues/1). Start a copy of the [run record](record.md) and keep unresolved findings open for [M1-B](https://github.com/notthatbreezy/openpit/issues/2).
+
 Start with a powered aircraft on the ground and an unpaused mission. Use the same PC for the browser and DCS. Use a second monitor or a windowed view for comparison. The live dashboard is read-only.
 
 | Check | What to compare |

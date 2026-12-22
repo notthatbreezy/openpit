@@ -2,6 +2,8 @@
 
 Build a DCS cockpit one instrument at a time. OpenPit draws an A-10C II horizontal situation indicator (HSI) and the control display unit (CDU) text in a browser. Try the panel with simulated data, then compare it with a live DCS-BIOS feed on the same PC.
 
+[Build plan and estimates](docs/roadmap.md) · [Hardware and checkout](docs/hardware.md) · [GitHub milestones](https://github.com/notthatbreezy/openpit/milestones) · [First live run](https://github.com/notthatbreezy/openpit/issues/1)
+
 ![OpenPit demo showing the compass, course pointer, heading bug and ten-row CDU](docs/panel.png)
 
 ## Try the demo
@@ -41,6 +43,8 @@ This is an experimental simulator display. The tests cover synthetic TCP traffic
 The HSI shows heading, selected course, heading bug, deviation and bearing pointer 1. The cyan pointer and amber bug are drawn over the compass rose. The CDU repeats up to ten rows of 24 characters. Physical inputs, MFCD video capture, a second PC and exact gauge replicas are outside this first build.
 
 ## Development
+
+For a physical build, run `python -m openpit.checkout` with the installed A-10C.json. This creates a local CSV for bench, simulator and installed tests. See the [parts list and test methods](docs/hardware.md) and [acceptance record](docs/record.md).
 
 ```sh
 python -m unittest discover -v
